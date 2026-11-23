@@ -1,0 +1,120 @@
+I've compared the published personal-loan rates and foreclosure policies of major Indian banks and NBFCs, prioritising three conditions:
+1. Loan amount: ₹15 lakh.
+2. No new savings or salary account: You should be able to receive the disbursement in your existing bank account.
+3. Early loan closure: You should be able to close the entire loan before the tenure ends, preferably without a foreclosure penalty.
+My initial shortlist is Union Bank of India, Axis Bank, HDFC Bank and ICICI Bank.
+
+One important finding: the cheapest advertised interest rate isn't necessarily the cheapest loan. Since you want the flexibility to close the loan early, foreclosure charges are particularly important.
+1. Best lenders to investigate
+The following are published rates, not personalised sanctioned offers.
+Bank / NBFC	Advertised starting rate	₹15L loan	Early closure
+Union Bank	9.30%	Conditional	Needs scheme-specific confirmation
+Axis Bank	9.99%	Yes, subject to eligibility	Nil after 12 EMIs if closed using own funds
+HDFC Bank	10.25%	Subject to approval	4%, 3%, then 2%
+ICICI Bank	10.25%	Subject to approval	3%; nil after 24 EMIs
+IDFC FIRST	9.99%	Standard product advertises only up to ₹10L	Zero foreclosure charges advertised
+Poonawalla Fincorp	9.99% advertised in rate comparisons	Needs confirmation	Product-specific terms need confirmation
+
+Sources: Official lender rate and charge pages.
+unionbankofindia.bank.in+5
+
+
+Let's look at the important conditions.
+A. Union Bank of India
+Potentially lowest interest
+- Starting rate: 9.30% p.a. for salaried private-sector employees with CIBIL 800+.
+- Maximum loan: ₹15 lakh under the tie-up scheme.
+- Under the non-tie-up scheme, a first-time borrower is generally limited to ₹5 lakh; existing borrowers with a satisfactory two-year repayment record can get ₹15 lakh.
+- Maximum repayment tenure: 60 months.
+This is an important distinction. Your employer's relationship with Union Bank could determine whether you qualify for ₹15 lakh.
+
+Official pages: Union Personal Loan for salaried employees and Loan scheme details.
+Union Bank of India+1
+
+
+My recommendation: Ask Union Bank whether your employer is covered under its tie-up scheme and whether the loan can be disbursed to your existing account.
+B. Axis Bank
+Best early-closure flexibility
+- Starting interest: 9.99%.
+- Loan amount: Up to ₹50 lakh.
+- Tenure: Up to 84 months.
+- Non-Axis customers can apply; the published eligibility criteria specify a minimum net monthly income of ₹25,000 for non-customers.
+Foreclosure policy for a ₹15 lakh loan:
+When you close	Charge
+Before 12 EMIs	3%
+After 12 EMIs, using own funds	Nil
+After 12 EMIs, using other funds	3% up to 36 EMIs
+After 36 EMIs, using other funds	2%
+
+Part-payment is also possible, with up to 25% of outstanding principal per year free after 12 EMIs, subject to the bank's conditions.
+
+Processing fee: Up to 2% + GST.
+
+Source: Axis Bank interest rates and charges.
+Axis Bank
+
+
+My recommendation: This is one of the strongest options if you expect to close the loan using your own savings after a year.
+C. HDFC Bank
+- Starting interest: 10.25%.
+- Maximum advertised loan amount: Subject to eligibility.
+- Processing fee: Up to ₹6,500 + GST.
+Foreclosure charges:
+When you close	Charge
+Up to 24 EMIs	4%
+25–36 EMIs	3%
+After 36 EMIs	2%
+
+Part-payment is permitted after the first EMI, subject to restrictions and charges.
+
+Source: HDFC Bank personal loan rates and charges.
+HDFC Bank+1
+
+D. ICICI Bank
+- Starting interest: 10.25%.
+- Published range: 10.25%–16.50%.
+- Processing fee: Up to 2% + GST.
+Foreclosure charges:
+When you close	Charge
+Before completing 24 EMIs	3%
+After completing 24 EMIs	Nil
+
+Source: ICICI Bank personal loan rates and charges.
+ICICI Bank
+
+
+This is a reasonable alternative if Axis doesn't give you a competitive personalised offer.
+E. NBFCs worth checking
+NBFC	What I found
+Poonawalla Fincorp	Advertises zero prepayment charges on its Pocket Loan product, but the advertised product terms and amount need verification for ₹15 lakh.
+Navi Finserv	Advertised rates starting around 9.90%; verify the actual offer and foreclosure terms.
+Bajaj Finance	Worth comparing, but check its personalised rate and full foreclosure schedule.
+
+I wouldn't select an NBFC just because its advertised rate is lower. Obtain the Key Facts Statement (KFS) and compare the APR and foreclosure conditions first.
+
+2. What will your ₹15 lakh loan cost?
+Let's assume a five-year repayment period (60 months).
+
+Illustrative calculations using reducing-balance interest, excluding processing fees and other charges.
+Interest rate	Monthly EMI	Total interest
+9.30%	₹31,360	₹3.82 lakh
+9.99%	₹31,863	₹4.12 lakh
+10.25%	₹32,055	₹4.23 lakh
+10.85%	₹32,502	₹4.50 lakh
+12.65%	₹33,861	₹5.32 lakh
+
+Rounded estimates; actual lender amortisation may differ slightly.
+
+The difference between 9.30% and 10.25% is approximately ₹41,000 in interest over five years.
+
+That's why negotiating the interest rate matters.
+3. My recommendation
+I would approach the lenders in this order:
+1. Union Bank – investigate the 9.30% offer, subject to the employer tie-up and loan-amount restrictions.
+2. Axis Bank – negotiate for 9.99% or lower and get the own-funds foreclosure condition in writing.
+3. ICICI Bank – seek 10.25% or lower, particularly if you want to close after two years.
+4. HDFC Bank – use as a competing offer.
+I would not apply to all four simultaneously. Multiple hard credit enquiries can affect your credit profile. First obtain indicative quotations, then proceed with one or two serious candidates.
+
+4. I need four details to narrow this down
+Your income profile and credit history can make a significant difference to the rate. I also want to make sure the loan is suitable for your repayment plans.

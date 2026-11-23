@@ -1,0 +1,11 @@
+dotenv
+ipykernel
+langchain
+langchain-google-genai
+streamlit
+langchain-groq
+langchain-openai
+langgraph
+pypdf
+langchain-text-splitters
+langchain-chroma
