@@ -1,0 +1,62 @@
+Basics:-
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. __new__ vs __init__ ??
+
+__new__ creates and returns the object and takes cls as argument. __init__ initializes the object, and takes self.
+For some immutable class creation __new__ is used..
+
+class MyString(str):
+
+    def __new__(cls, value):
+        value = value.upper()
+
+        return super().__new__(cls, value)
+
+
+name = MyString("vikram")
+
+print(name)
+
+Here when name is passed, it will become upper case first, then the value data will get populated.. Hence the obj id for value will remain same.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. __repr__ vs __str__ ??
+
+__str__ function is written in a class when we want to print the obj directly and want to see in a human friendly language..
+Whereas __repr__ function is written to get developer friendly output. The repr function should print something which is exactly like you want to create an object.
+By default if str function doesn't exist, it will call repr function. But vice versa wont happen..
+
+Example: 
+
+class Employ:
+	def __init__(self, name, address):
+		self.name = name
+		self.address = address
+
+	def __str__(self):
+		return f"Employee name: {self.name}, Employee Address: {self.address}"
+
+	def __repr__(self):
+		return f"Employee(name= {self.name}, address= {self.address})"
+
+
+obj = Employ("Vikram", "Bangalore")
+print(obj)
+-- Employee name: Vikram, Employee Address: Bangalore
+
+print(repr(obj))
+-- Employee(name= 'Vikram;, address= 'Bangalore')
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. __getattr__ vs __getattribute__, and __setattr__ ??
+
+__getattribute__	Intercept every attribute read; proxies, access control, instrumentation
+__getattr__			Provide fallback or lazy attributes; dynamic proxies
+__setattr__			Validate or intercept attribute assignments
+
+When we obj doesn't have the attribute the user is searching then __getattribute__ fallsback and calls __getattr__ 
+
+
