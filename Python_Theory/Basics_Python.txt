@@ -1,0 +1,102 @@
+Basics:-
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. __new__ vs __init__ ??
+
+__new__ creates and returns the object and takes cls as argument. __init__ initializes the object, and takes self.
+For some immutable class creation __new__ is used..
+
+class MyString(str):
+
+    def __new__(cls, value):
+        value = value.upper()
+
+        return super().__new__(cls, value)
+
+
+name = MyString("vikram")
+
+print(name)
+
+Here when name is passed, it will become upper case first, then the value data will get populated.. Hence the obj id for value will remain same.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. __repr__ vs __str__ ??
+
+__str__ function is written in a class when we want to print the obj directly and want to see in a human friendly language..
+Whereas __repr__ function is written to get developer friendly output. The repr function should print something which is exactly like you want to create an object.
+By default if str function doesn't exist, it will call repr function. But vice versa wont happen..
+
+Example:
+
+class Employ:
+	def __init__(self, name, address):
+		self.name = name
+		self.address = address
+
+	def __str__(self):
+		return f"Employee name: {self.name}, Employee Address: {self.address}"
+
+	def __repr__(self):
+		return f"Employee(name= {self.name}, address= {self.address})"
+
+
+obj = Employ("Vikram", "Bangalore")
+print(obj)
+-- Employee name: Vikram, Employee Address: Bangalore
+
+print(repr(obj))
+-- Employee(name= 'Vikram;, address= 'Bangalore')
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. __getattr__ vs __getattribute__, and __setattr__ ??
+
+__getattribute__	Intercept every attribute read; proxies, access control, instrumentation
+__getattr__			Provide fallback or lazy attributes; dynamic proxies
+__setattr__			Validate or intercept attribute assignments
+
+When we obj doesn't have the attribute the user is searching then __getattribute__ fallsback and calls __getattr__
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Global Interpreter Lock.
+Let you execute only one thread at a time.
+
+Multithreading- Good for I/O bound tasks.. Like multiple http request.. because each request might take different time to return response. and that waiting time can let other threads to execute.
+Multiprocessing- Uses multiple core for execution. Each core will have one python interpreter, one GIL. Useful for CPU bound work like reading huge file, image processing, complex maths etc.
+Asyncio- Single threaded execution. Uses event loop for running different tasks. await keyword is yeilding the execution and return to event loop again.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+MRO- Method Resolution Order.
+In inheritance it Works from left to right..
+Even if super() is called inside child class, it will check the next right class first, before moving to parent class.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+__slots__
+If a class is defined with 2 attributes, an object can take multiple attributes without giving error..
+class Employ:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+obj = Employ("Vikram", 35)
+obj.salary = 330000
+
+And it doesn't give error..
+print(obj.__dict__)
+
+defining __slots__ can control it.. if we define __slots__ and provide attributes, it will only accept those attributes, nothing else.
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Memory Leak:
+gc.collect() collects cyclic reference in memory allocation.
+tracemalloc() tracks memory allocation.
+cProfile() helps you check how much time a python function takes to execute.
+
+py-spy module (3rd party) helps you check things in production how things are working without making any code change.
