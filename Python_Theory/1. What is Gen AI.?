@@ -1,0 +1,56 @@
+1. What is Gen AI.?
+- Generative AI is a type of artificial intelligence that can generate new content based on the patterns it has learned from training data. It can generate text, images, audio and video etc
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. What are transformers ?
+- An LLM, or Large Language Model, is a deep learning model trained on large amounts of text data to understand and generate human language.
+It uses the Transformer architecture and predicts the next token based on the context provided.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. Explain how an LLM generates a response.
+- An LLM generates responses through next-token prediction.
+
+	The general process is:
+	1. The input text is converted into tokens.
+	2. Tokens are converted into numerical representations.
+	3. The Transformer architecture processes the representations using attention mechanisms.
+	4. The model calculates probabilities for the next possible token.
+	5. A token is selected based on the model's decoding strategy.
+	6. This process repeats until the response is completed.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+4. What is the Transformer architecture?
+- The Transformer is a neural network architecture based on attention mechanisms.
+
+Its main components include:
+- Input embeddings.
+- Positional encoding or positional information.
+- Self-attention.
+- Feed-forward neural networks.
+- Normalization and residual connections.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+5. What is attention mechanism?
+Attention helps an LLM determine which parts of the input are more relevant when processing a particular token.
+
+For example, consider:
+
+"The application failed because the database connection timed out."
+
+When analysing this sentence, the model needs to understand the relationship between application failure, database connection and timeout.
+
+Attention helps the model capture these contextual relationships.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+6. What are temperature and top-p?
+Temperature controls the randomness of token selection.
+- Lower temperature produces more predictable responses.
+- Higher temperature produces more varied responses.
+Top-p, also called nucleus sampling, restricts token selection to a set of tokens whose cumulative probability reaches a specified threshold.
+
+For enterprise applications like failure analysis, I would generally prefer a relatively low temperature because consistency and predictable outputs are more important than creativity.
