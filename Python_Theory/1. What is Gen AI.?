@@ -54,3 +54,29 @@ Temperature controls the randomness of token selection.
 Top-p, also called nucleus sampling, restricts token selection to a set of tokens whose cumulative probability reaches a specified threshold.
 
 For enterprise applications like failure analysis, I would generally prefer a relatively low temperature because consistency and predictable outputs are more important than creativity.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+7. How do you evaluate RAG?
+a. Faithfulness- Does the answer contain claims that are supported by the retrieved chunks?
+b. Answer relevancy- Does the answer actually address why the execution failed?
+c. Context precision- Are the retrieved chunks relevant?
+d. Context recall- Did retrieval find all the information needed to answer the question?
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+8. How would you do Retreival Evaluation ??
+a. Recall@K- 	Did we retrieve the relevant documents in the top K?
+b. Precision@K-	How many retrieved documents are relevant?
+c. MRR-	How high is the first relevant result ranked?
+d. nDCG-	Are relevant results ranked higher than less relevant ones?
+e. Context precision-	How much retrieved context is relevant?
+f. Context recall-	Did we retrieve enough information to answer?
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+9. How would you do Generation Evaluation ??
+a. Faithfulness: Is the answer grounded in the provided context?
+b. Answer relevancy: Does it address the question?
+c. Answer correctness: Does it match the ground-truth answer?
+d. Human evaluation: Is the answer technically useful and accurate?

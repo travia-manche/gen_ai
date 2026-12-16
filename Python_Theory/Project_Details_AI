@@ -1,0 +1,161 @@
+------------My Intro:-
+
+Hi, I’m Vikram Sharma, a Senior AI Engineer based in Bengaluru with over 11 years of software engineering experience, primarily in Python. Over my career, I’ve transitioned from building distributed backend systems to designing production-grade Generative AI applications.
+
+Since February 2024, I’ve been at Introlligent Solutions, where I lead a team of six engineers and own the architecture for Genie—an internal engineering platform supporting four teams and over a thousand daily test executions.
+
+A major focus of my work there has been building a multi-agent AI failure triage system using LangGraph and Claude on Amazon Bedrock. Specialized agents analyze execution logs, identify root causes, retrieve historical incidents via RAG, and suggest fixes, with a human-in-the-loop approval step before routing tickets. To let internal AI assistants trigger test workflows in natural language, I also built and deployed an MCP server using FastMCP on AWS, backed by RAGAS evaluations for retrieval quality. Under the hood, the platform runs on FastAPI microservices, Celery, RabbitMQ, and AWS ECS Fargate, with end-to-end observability via OpenTelemetry.
+
+Before Introlligent, I was the primary backend engineer on the Delta Calibration Tool at CGI, building cloud services with Flask and AWS EKS, modernizing legacy systems, and setting up OAuth 2.0 security and CI/CD pipelines. Earlier in my career, I built backend services for an industrial IoT wind-turbine platform at TCS, and worked on NFV infrastructure tooling using Python and Django at HPE.
+
+Overall, my core strength is pairing deep backend fundamentals with modern AI to build reliable, scalable systems—and I’m excited to apply that to enterprise AI solutions that drive real operational efficiency.
+
+
+
+------------Project Deep Dive:-
+
+The system is designed to automate the initial investigation of failed test executions in our Genie platform.
+
+At a high level, the workflow starts when a test execution fails. The failure event triggers our triage workflow, which retrieves the relevant execution metadata and logs.
+
+We use LangGraph to orchestrate specialized agents, with each agent responsible for a particular task.
+
+For example:
+1. A log analysis agent examines the execution logs and identifies important errors, exceptions and failure patterns.
+2. A root cause analysis agent uses the extracted evidence to reason about the likely cause of failure.
+3. A retrieval agent searches historical incidents using our RAG pipeline to find similar failures and previously successful resolutions.
+4. A recommendation stage combines the findings and generates suggested corrective actions.
+Claude, hosted through Amazon Bedrock, powers the LLM reasoning capabilities.
+
+LangGraph manages the workflow, state transitions and execution between these components.
+
+Once the investigation is complete, the system produces a structured report containing the suspected root cause, supporting evidence, similar historical incidents and recommended actions.
+
+We then introduce a human approval step before creating and routing a ticket to the appropriate engineering team through Radar.
+
+
+------------Project Flow:-
+
+We designed the failure triage system as a multi-agent workflow orchestrated using LangGraph.
+
+The process starts when a test execution fails in Genie. The failure event triggers an asynchronous workflow, where we retrieve the execution logs and associated metadata from our MySQL database.
+
+We use specialized agents for different responsibilities.
+
+The first agent performs log analysis, extracting errors, exceptions, affected components and relevant failure patterns.
+
+The second agent retrieves similar historical incidents. Since our incident data is stored in MySQL, we use it as the source of truth. Historical incidents are preprocessed and indexed for retrieval. Depending on retrieval requirements, we can combine structured database filtering with semantic search.
+
+The root cause analysis agent then correlates the current execution evidence with the historical incidents to identify the most likely underlying issue. It also provides supporting evidence and alternative hypotheses rather than blindly accepting a historical match.
+
+Finally, the recommendation agent generates corrective actions based on the diagnosis and available historical resolutions.
+
+LangGraph manages the workflow and shared state between these agents. Claude through Amazon Bedrock provides the LLM reasoning capabilities.
+
+We also incorporate human approval before creating and routing tickets to the appropriate engineering team.
+
+From a production perspective, we focus on structured outputs, error handling, workflow persistence, observability and evaluation of retrieval and diagnosis quality.
+
+The overall objective is to reduce manual troubleshooting effort and help engineers identify and resolve failures more efficiently.
+
+
+-----------Why did you choose LangGraph instead of implementing this using simple Python functions or conventional LangChain agents?"
+
+"We chose LangGraph because our workflow involves multiple specialized reasoning steps with dependencies between them.
+State management
+Conditional routing
+Checkpointing
+Human-in-the-loop
+Error handling
+
+
+
+-----------Why using multi agent and langgraph, when things can be acheived using langchain and multiple tools?
+
+In our failure triage use case, we have different responsibilities that require different types of processing and context.
+
+For example, log analysis focuses on extracting structured information from execution logs, historical retrieval focuses on searching incident records, root cause analysis correlates evidence from multiple sources, and recommendation generation focuses on suggesting corrective actions.
+
+We separated these responsibilities to achieve better modularity, maintainability and control over the workflow.
+
+Using LangGraph also gives us explicit control over how information flows between these stages, rather than relying on a single agent to autonomously decide which tools to invoke and in what sequence.
+
+
+
+---------If 1000 testcases triggered and 200 fails. The 4 agents will get triggered for 200 cases. How do optimize the solution.??
+
+I would design the system around asynchronous, event-driven processing rather than invoking all the agents directly from the API request.
+1. I would configure a controlled number of Celery workers and task concurrency based on available resources and the rate limits of Amazon Bedrock.
+2. Amazon Bedrock has service quotas and throttling limits. I would implement rate limiting and exponential backoff with jitter for transient throttling errors.
+3. If the log analysis agent gives us the proper reason, then we dont need other agent to analyse, and can skip it. And some known issues can be categorised using pytest, and dont need LLM calls.
+4. Redis can be implemented for caching similar issues.
+5. DLQ can be implemented.
+
+
+
+--------RAG. If retreival brings top 5 retrieves and your answer is in top 20. how would you work.
+
+1. First retreive using hybrid search.. sementic search + keyword search (BM25). 
+2. After that rerank it with cross-encoder.
+3. Then evaluate using recall@k, mrr, nDCG.
+
+
+
+-------But it will consume more token.. If more context to the LLM. More token and latency.
+
+
+1. Multi stage retreival pipeline.
+2. Retreive large chunks using hybrid search and rerank it using cross-encoder.
+3. Run context compression and deduplication with smaller model.
+4. Use dynamic-k strategy. Passing relevant info. and if less relevant info comes, then include more candidates.
+	a. Over fetch (say top 40) using bm25.
+	b. deduplicate (remove duplicate)
+	c. rerank using cross-encoder.
+	d. select the relevant top k values.
+5. Implement token budget.
+
+
+
+-------Restrict Sensitive Info to be sent/retreived in RAG
+
+
+I would implement defence in depth approach..
+1. Check the permission first, and retreive the only relevant docs using meta-data filtering.
+2. Implement PII and secret detection before sending context to LLM.
+3. Using some python code to try and detect any secret is passed or not.
+4. Implement a guardrail before LLM invokation. If secret found, mask it.
+5. Implement strick IAM permission, least priviledge access to AWS resources, and encrypt the data if possible.
+6. Treat retrieved data as untrusted data to protect from prompt injection.
+7. Use RBAC and ABAC authorization outside the agent, so know if the user has the access to retreive the info or not.
+
+
+
+------How to evaluate RAG application.
+
+A. Retreivel Evaluation:-
+	a. recall@k- Did we retrieve the relevant documents in the top K?
+	b. Precision@k- How many retrieved documents are relevant?
+	c. MRR:- How high is the first relevant result ranked?
+
+B. Generation evaluation:-
+	a. Faithfulness: Is the answer grounded in the provided context?
+	b. Answer relevancy: Does it address the question?
+	c. Answer correctness: Does it match the ground-truth answer?
+	d. Human evaluation: Is the answer technically useful and accurate?
+
+1. Faithfulness: If generated answer contains retreived chunks.
+2. Answer relivancy: Mesures how relevant the answer to the original question.
+3. Context precision: How much retreived context is relevant to the answering the question.
+4. Context recall: This measures whether the context is actually relevant to answering the question.
+
+If context recall is low, investigate chunking, embedding, metadata filter and retreived strategy.
+If faithfull is low, investigate the prompt, model behaviour and generation process.
+
+Combine Automated evaluation with human review
+
+### RAGAS metrics are evaluation signals, not a universal accuracy percentage.
+### Faithfulness does not guarantee that the retrieved source is factually correct.
+
+
+
+
